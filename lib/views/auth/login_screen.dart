@@ -1,3 +1,4 @@
+import '../catalogue/catalogue_screen.dart';
 import '../../controllers/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'signup_screen.dart';
@@ -32,9 +33,11 @@ class _LoginScreenState extends State<LoginScreen> {
       passwordController.text,
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(error ?? 'Login successful!')),
-    );
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+      return;
+    }
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const CatalogueScreen()));
   }
 
   @override
