@@ -1,3 +1,4 @@
+import '../../controllers/auth_controller.dart';
 import 'package:flutter/material.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -25,6 +26,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
     passwordController.dispose();
     confirmController.dispose();
     super.dispose();
+  }
+
+  Future<void> register() async {
+    final error = await AuthController().register(
+      nameController.text,
+      emailController.text,
+      passwordController.text,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error ?? 'Account created!')),
+    );
+    if (error == null) Navigator.pop(context);
   }
 
   @override
@@ -157,11 +171,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       const SnackBar(content: Text('Passwords do not match')),
                     );
                   } else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Ready for Firebase registration!'),
-                      ),
-                    );
+                    register();
                   }
                 },
                 child: const Text(

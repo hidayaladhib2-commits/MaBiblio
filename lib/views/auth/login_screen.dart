@@ -1,3 +1,4 @@
+import '../../controllers/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'signup_screen.dart';
 
@@ -23,6 +24,17 @@ class _LoginScreenState extends State<LoginScreen> {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  Future<void> login() async {
+    final error = await AuthController().login(
+      emailController.text,
+      passwordController.text,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error ?? 'Login successful!')),
+    );
   }
 
   @override
@@ -167,15 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: double.infinity,
                   height: 55,
                   child: ElevatedButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Firebase authentication will be connected next!',
-                          ),
-                        ),
-                      );
-                    },
+                    onPressed: login,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: navy,
                       foregroundColor: Colors.white,
